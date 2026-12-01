@@ -134,8 +134,8 @@
  "items": [
   {
    "id": "i-dd3spimm1hm",
-   "name": "Air Max Lime Shadow",
-   "brand": "Nike",
+   "name": "Trail Runner Lime",
+   "brand": "Lacoste",
    "cat": "m-sneakers",
    "price": 25000,
    "oldPrice": 0,
@@ -443,8 +443,8 @@
   },
   {
    "id": "i-dd6iinwsnmh",
-   "name": "Air Max Graphite",
-   "brand": "Nike",
+   "name": "Trail Runner Graphite",
+   "brand": "Lacoste",
    "cat": "m-sneakers",
    "price": 26000,
    "oldPrice": 0,
