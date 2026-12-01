@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOOKWAVE · UNTOUCH — мужская и женская обувь и одежда в Караганде</title>
+<meta name="description" content="LOOKWAVE — мужской магазин, UNTOUCH — женский. Караганда, Бухар-Жырау 83/1 и 81/1. Кроссовки, термо-обувь, угги, экошубы, костюмы. Без выходных, доставка по KZ и RU.">
+<meta name="theme-color" content="#030716">
+<meta property="og:title" content="LOOKWAVE · UNTOUCH — Караганда">
+<meta property="og:description" content="Мужская и женская обувь и одежда. Бухар-Жырау 83/1 и 81/1. Заказ в WhatsApp, доставка по Казахстану.">
+<meta property="og:image" content="media/shop-lookwave.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%232457FF'/%3E%3Cpath d='M8 40c6-1 9-6 12-12 4-8 12-11 19-7-6 0-9 4-8 9 1 6 8 8 13 4 3-2 5-6 6-10 4 7 3 16-3 22-9 9-25 9-34 0-2-2-4-4-5-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+<script>(function(){var s='men';try{var m=/[?&]s=(men|women)/.exec(location.search);s=m?m[1]:(localStorage.getItem('lw_store')||'men');}catch(e){}if(s!=='women')s='men';document.documentElement.setAttribute('data-store',s);})();</script>
+</head>
+<body>
+
+<!-- живой фон: свечение + снег -->
+<div class="bg" aria-hidden="true"><i class="bg__glow bg__glow--1"></i><i class="bg__glow bg__glow--2"></i><i class="bg__grain"></i></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<div class="ticker" aria-label="Новости магазина"><div class="ticker__track" id="ticker"></div></div>
+
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a href="#" class="top__logo" id="topLogo" aria-label="На главную"></a>
+    <div class="switch" id="switch" role="tablist" aria-label="Магазин">
+      <button role="tab" data-switch="men"><span>Мужское</span><small>LOOKWAVE</small></button>
+      <button role="tab" data-switch="women"><span>Женское</span><small>UNTOUCH</small></button>
+      <i class="switch__pill"></i>
+    </div>
+    <nav class="top__nav" aria-label="Разделы">
+      <a href="#catalog">Каталог</a>
+      <a href="#promos" data-nav-promos>Акции</a>
+      <a href="#lookbook">Образы</a>
+      <a href="#visit">Адреса</a>
+    </nav>
+    <div class="top__acts">
+      <button class="icon-btn" id="searchBtn" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cart-count" id="cartCount" hidden>0</b></button>
+      <button class="icon-btn burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav>
+    <a href="#catalog"><span>01</span>Каталог</a>
+    <a href="#promos"><span>02</span>Акции</a>
+    <a href="#lookbook"><span>03</span>Образы</a>
+    <a href="#visit"><span>04</span>Адреса</a>
+  </nav>
+  <div class="menu__foot" id="menuFoot"></div>
+</div>
+
+<main>
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section class="hero" id="hero">
+    <div class="hero__word" aria-hidden="true"><div id="heroWord"></div></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <p class="eyebrow"><i></i><span id="heroKicker"></span></p>
+        <h1 class="hero__title" id="heroTitle"></h1>
+        <p class="hero__text" id="heroText"></p>
+        <div class="hero__cta">
+          <a href="#catalog" class="btn btn--acc magnetic" id="heroGo"><span>Смотреть каталог</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="btn btn--ghost magnetic" id="heroOther" type="button"><span></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+        </div>
+        <ul class="hero__facts">
+          <li><b id="factFollowers" data-count>94K</b><span>подписчиков<br>в Instagram</span></li>
+          <li><b>5 000+</b><span>довольных<br>клиентов</span></li>
+          <li><b>KZ · RU</b><span>отправка<br>по стране</span></li>
+        </ul>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage__halo" aria-hidden="true"></div>
+        <div class="stage__ring" aria-hidden="true"></div>
+        <svg class="stage__badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+          <text><textPath href="#circ" id="badgeText" textLength="497" lengthAdjust="spacing"></textPath></text>
+        </svg>
+        <div class="stage__shots" id="stageShots"></div>
+        <button class="stage__card" id="stageCard" type="button"><span class="stage__brand" id="stageBrand"></span><b id="stageName"></b><em id="stagePrice"></em><i class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button>
+        <div class="stage__dots" id="stageDots"></div>
+      </div>
+    </div>
+    <svg class="waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w1" d="M0 80 C 180 40 360 120 540 80 S 900 40 1080 80 S 1350 120 1440 80 V160 H0Z"/>
+      <path class="w2" d="M0 100 C 200 70 380 140 600 100 S 960 60 1180 100 S 1380 130 1440 110 V160 H0Z"/>
+      <path class="w3" d="M0 125 C 240 105 420 150 660 125 S 1020 100 1260 125 S 1400 140 1440 130 V160 H0Z"/>
+    </svg>
+  </section>
+
+  <!-- ДВА МАГАЗИНА -->
+  <section class="duo wrap" id="duo">
+    <button class="duo__card reveal" data-pick="men" type="button">
+      <img src="media/shop-lookwave.webp" alt="Павильон LOOKWAVE на Бухар-Жырау 83/1" loading="lazy">
+      <span class="duo__shade"></span>
+      <span class="duo__body"><small>@lookwave_krg · мужское</small><b>LOOKWAVE</b><em>Кроссовки, термо-обувь, костюмы, флиски и джинсы</em><span class="duo__go">Перейти <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      <span class="duo__count" id="cntMen"></span>
+    </button>
+    <button class="duo__card duo__card--w reveal" data-pick="women" type="button">
+      <img src="media/shop-untouch.webp" alt="Павильон UNTOUCH на Бухар-Жырау 81/1" loading="lazy">
+      <span class="duo__shade"></span>
+      <span class="duo__body"><small>@untouch_krg · женское</small><b>UNTOUCH</b><em>Угги, кроссовки, экошубы и костюмы</em><span class="duo__go">Перейти <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      <span class="duo__count" id="cntWomen"></span>
+    </button>
+  </section>
+
+  <!-- АКЦИИ -->
+  <section class="sec" id="promos" hidden>
+    <div class="wrap">
+      <div class="sec__head reveal"><div><p class="kicker">Сейчас действует</p><h2 class="sec__title">Акции</h2></div>
+        <div class="arrows"><button class="arr" data-scroll="promoRow" data-dir="-1" aria-label="Назад">←</button><button class="arr" data-scroll="promoRow" data-dir="1" aria-label="Вперёд">→</button></div></div>
+    </div>
+    <div class="promo-row" id="promoRow"></div>
+  </section>
+
+  <!-- КАТАЛОГ -->
+  <section class="sec catalog" id="catalog">
+    <div class="wrap">
+      <div class="sec__head reveal"><div><p class="kicker" id="catKicker">Каталог</p><h2 class="sec__title" id="catTitle">Мужское</h2></div>
+        <p class="sec__note" id="catNote"></p>
+      </div>
+      <div class="filters" id="filters">
+        <div class="chips" id="catChips"></div>
+        <div class="filters__row">
+          <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Найти: Nike, угги, костюм…" autocomplete="off"></label>
+          <select id="sizeSel" class="sel" aria-label="Размер"><option value="">Размер</option></select>
+          <select id="brandSel" class="sel" aria-label="Бренд"><option value="">Бренд</option></select>
+          <select id="sortSel" class="sel" aria-label="Сортировка"><option value="">Новинки</option><option value="cheap">Дешевле</option><option value="exp">Дороже</option><option value="sale">Со скидкой</option></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden><b>Ничего не нашли</b><p>Попробуйте другой размер или бренд — или напишите нам, уточним наличие.</p><button class="btn btn--ghost btn--sm" id="resetF">Сбросить фильтры</button></div>
+      <div class="more"><button class="btn btn--ghost" id="moreBtn" hidden>Показать ещё</button></div>
+    </div>
+  </section>
+
+  <section class="brands" aria-label="Бренды"><div class="brands__track" id="brands"></div></section>
+
+  <!-- ОБРАЗЫ -->
+  <section class="sec lookbook" id="lookbook">
+    <div class="wrap"><div class="sec__head reveal"><div><p class="kicker">Lookbook</p><h2 class="sec__title">Образы</h2></div><p class="sec__note">Нажмите на образ — спросим наличие в WhatsApp.</p></div></div>
+    <div class="lb"><div class="lb__track" id="lbTrack"></div></div>
+  </section>
+
+  <!-- ПОЧЕМУ МЫ -->
+  <section class="sec perks wrap">
+    <div class="perk reveal"><i><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></svg></i><b>Термо и водоотталкивающие</b><p>Обувь на зиму с подкладом, мехом и Gore-Tex — проверено карагандинской погодой.</p></div>
+    <div class="perk reveal"><i><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><b>Доставка по KZ и RU</b><p>По Караганде — в день заказа, в другие города — отправкой.</p></div>
+    <div class="perk reveal"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></i><b>Kaspi и рассрочка</b><p>Kaspi перевод, Kaspi Red и рассрочка — как вам удобно.</p></div>
+    <div class="perk reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b>Без выходных</b><p>LOOKWAVE 09:00–19:30, UNTOUCH 10:00–19:00 — каждый день.</p></div>
+  </section>
+
+  <!-- АДРЕСА -->
+  <section class="sec visit" id="visit">
+    <div class="wrap">
+      <div class="sec__head reveal"><div><p class="kicker">Ждём в гости</p><h2 class="sec__title" id="aboutTitle">Два павильона — один стиль</h2></div><p class="sec__note" id="aboutText"></p></div>
+      <div class="shops" id="shops"></div>
+      <div class="team reveal" id="team"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__big" aria-hidden="true"><span>LOOKWAVE</span><span>UNTOUCH</span></div>
+  <div class="wrap foot__in">
+    <div class="foot__logo" id="footLogo"></div>
+    <div class="foot__links" id="footLinks"></div>
+    <p class="foot__copy">© <span id="year"></span> LOOKWAVE · UNTOUCH · Караганда · <a href="admin.html" class="foot__adm">Вход для сотрудников</a></p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" aria-label="Корзина" hidden><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="fabCount">0</b></button>
+
+<!-- КАРТОЧКА ТОВАРА -->
+<div class="modal" id="pm" hidden>
+  <div class="modal__bg" data-close></div>
+  <div class="modal__box pm" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <button class="modal__x" data-close aria-label="Закрыть">×</button>
+    <div class="pm__media"><div class="pm__main" id="pmMain"></div><div class="pm__thumbs" id="pmThumbs"></div></div>
+    <div class="pm__info">
+      <p class="pm__brand" id="pmBrand"></p>
+      <h3 class="pm__name" id="pmName"></h3>
+      <div class="pm__price" id="pmPrice"></div>
+      <div class="pm__promo" id="pmPromo" hidden></div>
+      <div class="pm__sizes"><div class="pm__lbl"><span>Размер</span><small id="pmSizeHint"></small></div><div class="sizes" id="pmSizes"></div></div>
+      <div class="pm__acts">
+        <div class="qty"><button type="button" data-qty="-1" aria-label="Меньше">−</button><span id="pmQty">1</span><button type="button" data-qty="1" aria-label="Больше">+</button></div>
+        <button class="btn btn--acc btn--grow" id="pmAdd"><span>В корзину</span></button>
+      </div>
+      <button class="btn btn--wa btn--block" id="pmWa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Купить в 1 клик через WhatsApp</span></button>
+      <p class="pm__desc" id="pmDesc"></p>
+      <ul class="pm__perks" id="pmPerks"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="prm" hidden>
+  <div class="modal__bg" data-close></div>
+  <div class="modal__box prm" role="dialog" aria-modal="true"><button class="modal__x" data-close aria-label="Закрыть">×</button><div id="prmBody"></div></div>
+</div>
+
+<div class="drawer" id="cart" hidden>
+  <div class="drawer__bg" data-close></div>
+  <aside class="drawer__box" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <header class="drawer__head"><h3 id="cartTitle">Корзина <small id="cartN"></small></h3><button class="modal__x" data-close aria-label="Закрыть">×</button></header>
+    <div class="drawer__body" id="cartBody"></div>
+    <footer class="drawer__foot" id="cartFoot"></footer>
+  </aside>
+</div>
+
+<div class="modal search-m" id="sm" hidden>
+  <div class="modal__bg" data-close></div>
+  <div class="modal__box sm" role="dialog" aria-modal="true" aria-label="Поиск">
+    <label class="search search--big"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="sq" placeholder="Название, бренд или категория" autocomplete="off"></label>
+    <div class="sm__res" id="sres"></div>
+  </div>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"><span id="wipeWord"></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="common.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
